@@ -61,6 +61,7 @@ python demo.py run alarm --link studio              # fenêtre HUD Studio, sans 
 python demo.py run all   --link ble                 # vraies lunettes ENGO, en Bluetooth depuis ce PC
 python demo.py run all   --link phone               # PC sans Bluetooth : le Companion OpenBridge appairé tient le lien
 python demo.py run all   --link studio --auto-tap   # sans surveillance : le lecteur tape à la place du porteur
+python demo.py film all  --link phone               # tournage sur les vraies lunettes : attend tes taps (film.cmd sous Windows)
 ```
 
 La console commente chaque étape et dit quand faire le double tap. Sur l'ENGO 3, c'est le double tap sur la branche

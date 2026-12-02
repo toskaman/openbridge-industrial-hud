@@ -60,6 +60,7 @@ python demo.py run alarm --link studio          # HUD Studio window, no glasses
 python demo.py run all   --link ble             # real ENGO glasses over this PC's Bluetooth
 python demo.py run all   --link phone           # PC without Bluetooth: the paired OpenBridge Companion holds the link
 python demo.py run all   --link studio --auto-tap   # unattended: the player taps for the wearer
+python demo.py film all  --link phone              # filming on real glasses: waits for your taps (film.cmd on Windows)
 ```
 
 The console narrates each step and says when to double-tap. On ENGO 3, the double tap on the temple is the input

@@ -8,6 +8,7 @@
     python demo.py run procedure  --link phone             # 3. hands-free lockout procedure + report
     python demo.py run connector  --link studio            # 4. curl / Node-RED / Python write to the glasses
     python demo.py run all --link ble --lang fr            # the four, one after the other
+    python demo.py film all --link phone                   # FILMING on real glasses: waits for your real taps
     python demo.py render --out docs/media                 # the demo videos (HUD Studio renderer + ffmpeg)
 
 --link studio: HUD Studio on this PC (no glasses). --link ble: real ENGO glasses over this PC's Bluetooth.
@@ -98,7 +99,9 @@ def cmd_run(a):
         plc = P.PLC('127.0.0.1', a.plc_port).start()
         print('PLC simulator (Modbus TCP) on 127.0.0.1:%d' % plc.port)
         rules = KIT / 'config' / ('modbus_rules.json' if a.lang == 'fr' else 'modbus_rules.en.json')
-        cmd = [sys.executable, '-m', 'src.cli', 'glasses', 'run', '--link', a.link, '--glasses', a.glasses, '--offline',
+        # --link phone needs the paired Companion: discover only phones (no TV / vacuum scan); otherwise offline.
+        reach = ['--providers', 'android'] if a.link == 'phone' else ['--offline']
+        cmd = [sys.executable, '-m', 'src.cli', 'glasses', 'run', '--link', a.link, '--glasses', a.glasses, *reach,
                '--site', '--mqtt', '%s:%d' % (mqtt_host, mqtt_port), '--webhook', str(a.webhook_port),
                '--modbus', '127.0.0.1:%d' % plc.port, '--modbus-rules', str(rules), '--operator', a.operator]
         if a.mirror:
@@ -113,13 +116,21 @@ def cmd_run(a):
         print('Starting OpenBridge glasses hub: %s' % ' '.join(cmd[2:]))
         procs.append(subprocess.Popen(cmd, cwd=ob))
         tx = L.Transports('http://127.0.0.1:%d' % a.webhook_port, mqtt=(mqtt_host, mqtt_port))
-        if not tx.wait_ready(60):
-            print('OpenBridge did not open the webhook. Check the window above (glasses connected? HUD Studio open?).')
+        if not tx.wait_ready(90):
+            print('OpenBridge did not open the webhook. Check the window above (glasses connected? phone paired and '
+                  'on the same network? HUD Studio open?).')
             return 1
-        print('Ready. %s' % ('Unattended (--auto-tap).' if a.auto_tap else 'Double-tap the temple when the console says so.'))
+        film = getattr(a, 'film', False)
+        print('Ready. %s' % ('TOURNAGE : la démo attend tes vrais double taps.' if film else
+                             'Unattended (--auto-tap).' if a.auto_tap else 'Double-tap the temple when the console says so.'))
         for i, n in enumerate(names):
-            L.play(ALL[n], tx, plc=plc, lang=a.lang, auto_tap=a.auto_tap, speed=a.speed)
-            if i + 1 < len(names):
+            if film:
+                _film_intro(i + 1, len(names), ALL[n], a.lang)
+            L.play(ALL[n], tx, plc=plc, lang=a.lang, auto_tap=a.auto_tap, speed=a.speed, wait_tap=film)
+            if film:
+                input('\n  Démo %d/%d terminée. Coupe l\'enregistrement, puis Entrée%s ' % (
+                    i + 1, len(names), ' pour la suivante' if i + 1 < len(names) else ' pour finir'))
+            elif i + 1 < len(names):
                 time.sleep(3)
         print('\nDone. What the wearer did (acks, steps, report):  curl http://127.0.0.1:%d/hud/events' % a.webhook_port)
         if a.keep:
@@ -135,6 +146,24 @@ def cmd_run(a):
             plc.stop()
         if broker:
             broker.stop()
+
+
+def _film_intro(i, n, scn, lang):
+    print('\n' + '=' * 72)
+    print('  DÉMO %d/%d : %s' % (i, n, scn.t(lang)))
+    print('  1. Téléphone derrière le verre droit, mise au point bloquée sur l\'affichage, exposition baissée.')
+    print('  2. Lance l\'enregistrement.')
+    print('=' * 72)
+    input('  Appuie sur Entrée quand l\'enregistrement tourne... ')
+    for k in (5, 4, 3, 2, 1):
+        print('  %d...' % k, flush=True)
+        time.sleep(1)
+
+
+def cmd_film(a):
+    """Filming on the real glasses: waits for your real taps, beeps when it is time, pauses between demos."""
+    a.film, a.auto_tap, a.keep = True, False, False
+    return cmd_run(a)
 
 
 def cmd_render(a):
@@ -165,13 +194,24 @@ def main(argv=None):
     r.add_argument('--operator', default='technicien')
     r.add_argument('--speed', type=float, default=1.0)
     r.add_argument('--keep', action='store_true', help='leave OpenBridge running at the end')
+    fm = sub.add_parser('film', help='film the demos on real glasses: waits for your taps, pauses between demos')
+    fm.add_argument('scenario', choices=list(ALL) + ['all'])
+    fm.add_argument('--link', choices=['studio', 'ble', 'phone'], default='phone')
+    fm.add_argument('--glasses', default='ENGO 3')
+    fm.add_argument('--lang', choices=['fr', 'en'], default='fr')
+    fm.add_argument('--mirror', action='store_true', help='also draw the frames in HUD Studio on the PC')
+    fm.add_argument('--mqtt', default=None)
+    fm.add_argument('--webhook-port', type=int, default=8795)
+    fm.add_argument('--plc-port', type=int, default=5020)
+    fm.add_argument('--operator', default='technicien')
+    fm.add_argument('--speed', type=float, default=1.0)
     rd = sub.add_parser('render')
     rd.add_argument('--out', default=str(KIT / 'docs' / 'media'))
     rd.add_argument('--lang', choices=['fr', 'en'], default='fr')
     rd.add_argument('--only', default=None)
     rd.add_argument('--gif', action='store_true')
     a = ap.parse_args(argv)
-    return {'check': cmd_check, 'studio': cmd_studio, 'run': cmd_run, 'render': cmd_render}[a.cmd](a)
+    return {'check': cmd_check, 'studio': cmd_studio, 'run': cmd_run, 'film': cmd_film, 'render': cmd_render}[a.cmd](a)
 
 
 if __name__ == '__main__':

@@ -16,11 +16,14 @@ OpenBridge Companion is paired.
 ## 2. Run
 
 ```bash
-python demo.py run alarm --link ble --mirror --lang fr
+python demo.py film alarm --link phone --mirror --lang fr   # PC without Bluetooth: the Companion holds the link
+python demo.py film alarm --link ble --mirror --lang fr     # PC with Bluetooth
 ```
 
-`--mirror` opens HUD Studio on the PC and draws the same frames: film the PC screen and the glasses together. The
-console says when to double-tap. Then `proximity`, `procedure`, `connector`, or `all`.
+`film` waits for your real double taps (it beeps when it is time), pauses between demos so you can start and stop
+the recording, and presses for you only if no tap arrives within 45 s. `--mirror` draws the same frames in HUD
+Studio on the PC. Then `proximity`, `procedure`, `connector`, or `all`. On Windows, `film.cmd` wraps all this in a
+menu with a 20-second connection test. French checklist: [TOURNAGE.md](TOURNAGE.md).
 
 ## 3. Film through the lens
 

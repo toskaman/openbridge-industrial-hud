@@ -40,6 +40,18 @@ class Transports:
     def publish(self, msg, topic='openbridge/hud/in/demo'):
         B.publish(self.mqtt[0], self.mqtt[1], topic, json.dumps(msg).encode('utf-8'))
 
+    def _get(self, path):
+        req = urllib.request.Request(self.webhook + path,
+                                     headers={'Authorization': 'Bearer ' + self.token} if self.token else {})
+        with urllib.request.urlopen(req, timeout=5) as r:
+            return json.loads(r.read() or b'{}')
+
+    def events(self, after=0):
+        return self._get('/hud/events?after=%d' % after)
+
+    def state(self):
+        return self._get('/hud/state')
+
     def press(self, event='next'):
         with socket.create_connection(('127.0.0.1', self.control), timeout=5) as s:
             s.sendall((json.dumps({'press': event}) + '\n').encode())
@@ -56,8 +68,56 @@ class Transports:
         return False
 
 
-def play(scn: Scenario, tx: Transports, plc=None, lang='fr', auto_tap=False, speed=1.0, out=print):
-    """Run one scenario in real time. Returns the list of what was sent (for the console log)."""
+EXPECTED = {'ack': {'acked'}, 'step': {'step_done'}, 'seen': {'seen', 'info_seen'}}
+
+
+def beep():
+    try:
+        import winsound
+        winsound.Beep(1200, 180)
+        winsound.Beep(1600, 220)
+    except Exception:                                   # noqa: BLE001 - not on Windows / no sound: the console says it
+        sys.stdout.write('\a')
+        sys.stdout.flush()
+
+
+def wait_for_wearer(tx, note, timeout, out):
+    """Filming: block until the wearer's real double tap shows up in OpenBridge's answers. Returns seconds waited."""
+    start = time.time()
+    try:
+        seq = tx.events(0).get('last', 0)
+    except OSError:
+        seq = 0
+    beep()
+    what = {'ack': 'acquitter', 'step': 'étape faite', 'seen': 'vu', 'close': 'fermer le résumé'}.get(note, note)
+    out(_c('        >>> DOUBLE TAP sur la branche maintenant (%s)' % what, BOLD + YELLOW))
+    while time.time() - start < timeout:
+        time.sleep(0.3)
+        try:
+            if note == 'close':
+                if tx.state().get('procedure') is None:
+                    break
+                continue
+            got = tx.events(seq)
+        except OSError:
+            continue
+        if any(e.get('event') in EXPECTED.get(note, ()) for e in got.get('events', ())):
+            break
+    else:
+        out(_c('        (aucun tap en %d s : j\'appuie à ta place pour que la prise continue)' % timeout, DIM))
+        try:
+            tx.press('next')
+        except OSError:
+            pass
+    waited = time.time() - start
+    out(_c('        tap reçu après %.1f s (l\'ENGO 3 transmet le double tap environ 2 s après le geste)' % waited, GREEN))
+    return waited
+
+
+def play(scn: Scenario, tx: Transports, plc=None, lang='fr', auto_tap=False, speed=1.0, out=print, wait_tap=False,
+         tap_timeout=45.0):
+    """Run one scenario in real time. Returns the list of what was sent (for the console log).
+    wait_tap (filming): the timeline stops at each tap until the wearer's real tap arrives."""
     steps = sorted(scn.steps, key=lambda s: s[0])
     t0 = time.time()
     sent, i = [], 0
@@ -93,7 +153,9 @@ def play(scn: Scenario, tx: Transports, plc=None, lang='fr', auto_tap=False, spe
                     out(_c('%s  ! %s failed: %s' % (stamp, label, e), YELLOW))
                 sent.append(msg)
             elif kind == 'tap':
-                if auto_tap:
+                if wait_tap:
+                    t0 += wait_for_wearer(tx, st[2], tap_timeout, out) / speed
+                elif auto_tap:
                     try:
                         tx.press('next')
                         out('%s  %s' % (stamp, _c('[auto] double tap (%s)' % st[2], YELLOW)))

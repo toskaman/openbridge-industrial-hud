@@ -106,6 +106,8 @@ def cmd_run(a):
                '--modbus', '127.0.0.1:%d' % plc.port, '--modbus-rules', str(rules), '--operator', a.operator]
         if a.mirror:
             cmd.append('--mirror')
+        if getattr(a, 'takeover', False):
+            cmd.append('--takeover')
         if a.link == 'studio' and port_free(7789):
             print('Starting HUD Studio (ENGO emulator)...')
             procs.append(subprocess.Popen([sys.executable, '-m', 'src.adapters.hud_studio', '--model', a.glasses], cwd=ob))
@@ -113,13 +115,23 @@ def cmd_run(a):
                 if not port_free(7789):
                     break
                 time.sleep(0.5)
-        print('Starting OpenBridge glasses hub: %s' % ' '.join(cmd[2:]))
-        procs.append(subprocess.Popen(cmd, cwd=ob))
+        print('Starting OpenBridge glasses hub: %s' % ' '.join(cmd[2:]), flush=True)
+        log = open(a.log, 'a', encoding='utf-8') if getattr(a, 'log', None) else None
+        procs.append(subprocess.Popen(cmd, cwd=ob, stdout=log, stderr=subprocess.STDOUT if log else None))
         tx = L.Transports('http://127.0.0.1:%d' % a.webhook_port, mqtt=(mqtt_host, mqtt_port))
         if not tx.wait_ready(90):
             print('OpenBridge did not open the webhook. Check the window above (glasses connected? phone paired and '
                   'on the same network? HUD Studio open?).')
             return 1
+        if getattr(a, 'serve', False):
+            print('SERVING: glasses connected, PLC on 127.0.0.1:%d, MQTT %s:%d, webhook :%d. '
+                  'Play a demo with: python demo.py play <demo>' % (plc.port, mqtt_host, mqtt_port, a.webhook_port), flush=True)
+            if a.luma is not None:
+                time.sleep(1)
+                print('brightness:', tx_control({'engo_control': {'op': 'luma_set', 'value': a.luma}}), flush=True)
+            procs[-1].wait()
+            print('OpenBridge stopped (exit %s)' % procs[-1].returncode, flush=True)
+            return procs[-1].returncode
         film = getattr(a, 'film', False)
         print('Ready. %s' % ('TOURNAGE : la démo attend tes vrais double taps.' if film else
                              'Unattended (--auto-tap).' if a.auto_tap else 'Double-tap the temple when the console says so.'))
@@ -146,6 +158,53 @@ def cmd_run(a):
             plc.stop()
         if broker:
             broker.stop()
+
+
+def tx_control(req, port=L.CONTROL_PORT):
+    """One request to the running OpenBridge glasses hub (control port, 127.0.0.1)."""
+    import json
+    with socket.create_connection(('127.0.0.1', port), timeout=10) as s:
+        s.sendall((json.dumps(req) + '\n').encode())
+        return json.loads(s.makefile('rb').readline() or b'{}')
+
+
+class ModbusWriter:
+    """Sets the PLC simulator's registers over Modbus TCP (function 6) when it runs in another process (serve)."""
+
+    def __init__(self, port, host='127.0.0.1'):
+        self.addr, self.tid = (host, port), 0
+
+    def set(self, reg, value):
+        import struct
+        self.tid = (self.tid + 1) & 0xFFFF
+        with socket.create_connection(self.addr, timeout=3) as s:
+            s.sendall(struct.pack('>HHHBBHH', self.tid, 0, 6, 1, 6, reg, int(round(value)) & 0xFFFF))
+            s.recv(64)
+
+
+def cmd_serve(a):
+    """Connect the glasses and keep OpenBridge, the PLC simulator and the MQTT broker running (Ctrl+C to stop)."""
+    a.serve, a.film, a.auto_tap, a.keep, a.scenario = True, False, False, False, 'all'
+    return cmd_run(a)
+
+
+def cmd_play(a):
+    """Play one demo against a running `serve` (glasses stay connected between demos)."""
+    tx = L.Transports('http://127.0.0.1:%d' % a.webhook_port, mqtt=tuple((a.mqtt or '127.0.0.1:1883').split(':')[:1]) +
+                      (int((a.mqtt or '127.0.0.1:1883').split(':')[1]),))
+    if not tx.wait_ready(5):
+        sys.exit('Nothing running: start `python demo.py serve --link phone` first.')
+    if a.luma is not None:
+        print('brightness:', tx_control({'engo_control': {'op': 'luma_set', 'value': a.luma}}), flush=True)
+    names = list(ALL) if a.scenario == 'all' else [a.scenario]
+    for i, n in enumerate(names):
+        if a.home:
+            tx_control({'engo_control': {'op': 'home'}})
+        L.play(ALL[n], tx, plc=ModbusWriter(a.plc_port), lang=a.lang, auto_tap=a.auto_tap, speed=a.speed,
+               wait_tap=not a.auto_tap, tap_timeout=a.tap_timeout)
+        if i + 1 < len(names):
+            time.sleep(a.gap)
+    return 0
 
 
 def _film_intro(i, n, scn, lang):
@@ -187,6 +246,7 @@ def main(argv=None):
     r.add_argument('--glasses', default='ENGO 3')
     r.add_argument('--lang', choices=['fr', 'en'], default='fr')
     r.add_argument('--auto-tap', action='store_true')
+    r.add_argument('--takeover', action='store_true', help='take the glasses over from the phone (standalone mode, other app)')
     r.add_argument('--mirror', action='store_true', help='with ble / phone: also draw in HUD Studio on the PC')
     r.add_argument('--mqtt', default=None, help='use this broker instead of the demo one (HOST:PORT)')
     r.add_argument('--webhook-port', type=int, default=8795)
@@ -199,19 +259,46 @@ def main(argv=None):
     fm.add_argument('--link', choices=['studio', 'ble', 'phone'], default='phone')
     fm.add_argument('--glasses', default='ENGO 3')
     fm.add_argument('--lang', choices=['fr', 'en'], default='fr')
+    fm.add_argument('--takeover', action='store_true', help='take the glasses over from the phone (standalone mode, other app)')
     fm.add_argument('--mirror', action='store_true', help='also draw the frames in HUD Studio on the PC')
     fm.add_argument('--mqtt', default=None)
     fm.add_argument('--webhook-port', type=int, default=8795)
     fm.add_argument('--plc-port', type=int, default=5020)
     fm.add_argument('--operator', default='technicien')
     fm.add_argument('--speed', type=float, default=1.0)
+    sv = sub.add_parser('serve', help='connect the glasses and keep everything running; then `play` demos')
+    sv.add_argument('--link', choices=['studio', 'ble', 'phone'], default='phone')
+    sv.add_argument('--glasses', default='ENGO 3')
+    sv.add_argument('--lang', choices=['fr', 'en'], default='fr')
+    sv.add_argument('--takeover', action='store_true', help='take the glasses over from the phone (standalone mode, other app)')
+    sv.add_argument('--mirror', action='store_true')
+    sv.add_argument('--mqtt', default=None)
+    sv.add_argument('--webhook-port', type=int, default=8795)
+    sv.add_argument('--plc-port', type=int, default=5020)
+    sv.add_argument('--operator', default='technicien')
+    sv.add_argument('--speed', type=float, default=1.0)
+    sv.add_argument('--luma', type=int, default=None, help='glasses brightness 0-15 once connected')
+    sv.add_argument('--log', default=None, help='write OpenBridge output to this file')
+    pl = sub.add_parser('play', help='play a demo on the glasses connected by `serve`')
+    pl.add_argument('scenario', choices=list(ALL) + ['all'])
+    pl.add_argument('--lang', choices=['fr', 'en'], default='fr')
+    pl.add_argument('--auto-tap', action='store_true', help='press for the wearer (default: wait for real taps)')
+    pl.add_argument('--tap-timeout', type=float, default=60.0)
+    pl.add_argument('--luma', type=int, default=None)
+    pl.add_argument('--home', action='store_true', help='go back to the home screen before each demo')
+    pl.add_argument('--gap', type=float, default=6.0)
+    pl.add_argument('--mqtt', default=None)
+    pl.add_argument('--webhook-port', type=int, default=8795)
+    pl.add_argument('--plc-port', type=int, default=5020)
+    pl.add_argument('--speed', type=float, default=1.0)
     rd = sub.add_parser('render')
     rd.add_argument('--out', default=str(KIT / 'docs' / 'media'))
     rd.add_argument('--lang', choices=['fr', 'en'], default='fr')
     rd.add_argument('--only', default=None)
     rd.add_argument('--gif', action='store_true')
     a = ap.parse_args(argv)
-    return {'check': cmd_check, 'studio': cmd_studio, 'run': cmd_run, 'film': cmd_film, 'render': cmd_render}[a.cmd](a)
+    return {'check': cmd_check, 'studio': cmd_studio, 'run': cmd_run, 'film': cmd_film, 'serve': cmd_serve,
+            'play': cmd_play, 'render': cmd_render}[a.cmd](a)
 
 
 if __name__ == '__main__':

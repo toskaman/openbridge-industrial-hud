@@ -90,6 +90,7 @@ td.st{white-space:nowrap;font-weight:600}
       <p class="ask">OpenBridge relie les automates, la supervision, la GMAO et la localisation d'un site aux ENGO 3. Le technicien voit l'alarme, l'engin qui approche ou l'étape suivante, et répond d'un double tap. <b>Je propose un pilote industriel avec un client ENGO, et de servir de banc de validation pour vos firmwares.</b></p>
       <div class="links">
         <a class="main" href="https://github.com/toskaman/openbridge-industrial-hud/blob/main/docs/media/openbridge_engo_industrial_demo_fr.mp4">Voir le film (3 min)</a>
+        <a href="https://github.com/toskaman/openbridge-industrial-hud/blob/main/docs/media/real/00_film_4_demos_engo3_reel.mp4">Sur de vraies ENGO 3</a>
         <a href="https://github.com/toskaman/openbridge-industrial-hud">Le code et les démos</a>
       </div>
     </div>
@@ -148,7 +149,7 @@ td.st{white-space:nowrap;font-weight:600}
       <article class="demo"><img src="{{IMG:procedure_step}}" alt="Étape 3 sur 4 d'une consignation" loading="lazy"><h3>Procédure mains libres</h3><p>Une consignation en 6 étapes, validées d'un tap. Le rapport horodaté repart vers la GMAO.</p><div class="path">GMAO · webhook</div></article>
       <article class="demo"><img src="{{IMG:info}}" alt="Bon de travail affiché en haut de l'écran" loading="lazy"><h3>Un seul connecteur</h3><p>curl, Node-RED, un script Python : un POST ou un message MQTT suffit pour écrire dans les lunettes.</p><div class="path">HTTP · MQTT</div></article>
     </div>
-    <p class="note">Images et vidéos rendues par l'émulateur HUD Studio à partir du vrai code d'OpenBridge, sur une horloge simulée. Elles sont marquées « simulé » : ce ne sont pas des captures des lunettes.</p>
+    <p class="note">Images et vidéos rendues par l'émulateur HUD Studio à partir du vrai code d'OpenBridge, sur une horloge simulée. Elles sont marquées « simulé ». Les mêmes démos ont ensuite été filmées sur une vraie ENGO 3 le 3 décembre.</p>
   </div>
 </section>
 
@@ -162,7 +163,7 @@ td.st{white-space:nowrap;font-weight:600}
           <tr><td>Lien Bluetooth avec une ENGO 3 Photochromic (PC et téléphone)</td><td class="st ok">Testé sur la vraie paire</td><td>Rapports des 26 et 27 novembre 2026, dépôt OpenBridge</td></tr>
           <tr><td>Écrans industriels, flux MQTT, webhook, Modbus, trace des réponses</td><td class="st ok">Codé et testé</td><td>Tests unitaires et chaîne complète en local (automate simulé → Modbus → OpenBridge → MQTT)</td></tr>
           <tr><td>Émulateur HUD Studio, même rendu que les lunettes</td><td class="st ok">En service</td><td>Utilisé pour les 4 vidéos</td></tr>
-          <tr><td>Écrans industriels sur la vraie paire</td><td class="st todo">À filmer</td><td>Mêmes trames et même lien que les écrans déjà testés</td></tr>
+          <tr><td>Écrans industriels sur la vraie paire</td><td class="st ok">Filmé le 3 déc.</td><td>Les 4 démos sur une ENGO 3 Photochromic, filmées à travers le verre (<a href="https://github.com/toskaman/openbridge-industrial-hud/blob/main/docs/media/real/00_film_4_demos_engo3_reel.mp4">vidéo</a>). Taps envoyés par OpenBridge, pas encore par la branche</td></tr>
           <tr><td>Essai sur un site réel</td><td class="st sim">À faire</td><td>C'est l'objet du pilote proposé</td></tr>
         </tbody>
       </table>

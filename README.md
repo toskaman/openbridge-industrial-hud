@@ -30,6 +30,18 @@ that asked, time-stamped.
                      acks, steps, reports ┘──> MQTT openbridge/hud/out/#  ·  GET /hud/events  ·  callback URL
 ```
 
+## Filmed on a real ENGO 3
+
+<p align="center"><img src="docs/media/real/alarme_engo3_reel.gif" width="360" alt="Machine alarm on a real ENGO 3 Photochromic, filmed through the lens"></p>
+
+The four demos running on a real **ENGO 3 Photochromic** (3 Dec 2026), filmed with a phone through the lens. The PC has
+no Bluetooth: the OpenBridge Companion on the phone holds the link. **The double taps were sent by OpenBridge's control
+port** (the wearer was holding the camera), so what this proves is the display path, not the tap gesture.
+[Full film, 1 min 55](docs/media/real/00_film_4_demos_engo3_reel.mp4) ·
+[alarm](docs/media/real/01_alarme_engo3_reel.mp4) · [forklift](docs/media/real/02_chariot_engo3_reel.mp4) ·
+[procedure](docs/media/real/03_procedure_engo3_reel.mp4) · [connector](docs/media/real/04_connecteur_engo3_reel.mp4)
+(cropped around the display, rotated upright, idle moments cut, no sound).
+
 ## The four demos
 
 | | Demo | What it shows | Data path |
@@ -39,7 +51,7 @@ that asked, time-stamped.
 | <img src="docs/media/03_procedure_en.gif" width="300" alt="Hands-free lockout procedure"> | **3. Hands-free procedure** | The CMMS sends a 6-step lockout procedure. One step at a time, with its checkpoint; a double tap confirms it. The full report (who, what, when, how long) goes back to the CMMS. | CMMS → HTTP webhook → report back |
 | <img src="docs/media/04_connector_en.gif" width="300" alt="Any system writes to the glasses"> | **4. One connector** | curl, Node-RED and a Python script write to the glasses. No SDK to embed, no app to write: one POST or one MQTT message. | HTTP · MQTT |
 
-The videos in [`docs/media/`](docs/media) are rendered by `tools/render_videos.py`: the real OpenBridge code (hub,
+The videos directly in [`docs/media/`](docs/media) are rendered by `tools/render_videos.py`: the real OpenBridge code (hub,
 screens, Modbus poller, ActiveLook frames) on a simulated clock, drawn by HUD Studio, OpenBridge's pixel-exact
 304 × 256 ENGO 3 emulator. **They are labelled SIMULATED: they are not footage of the physical glasses.** Each run
 also writes its audit trail (`*.audit.json`).
@@ -116,7 +128,7 @@ Examples: [curl](examples/curl.sh) · [PowerShell](examples/powershell.ps1) · [
 | Industrial screens, feeds, ack / step / report trail | In OpenBridge (`src/glasses/industrial.py`, `industrial_feed.py`), unit-tested |
 | End-to-end chain PLC → Modbus → OpenBridge, MQTT in/out, webhook | Tested on loopback (this repo's `tests/`) |
 | Rendering | HUD Studio emulator: SIMULATED |
-| On real ENGO 3 glasses | Same frames and link as OpenBridge's other glasses screens (tested on a real ENGO 3 Photochromic, 26-27 Nov 2026). These industrial screens: **not yet filmed on the real pair**. [How to film it](docs/REAL_GLASSES.md) |
+| On real ENGO 3 glasses | **Display filmed on a real ENGO 3 Photochromic on 3 Dec 2026** through the phone link ([videos](docs/media/real/)). Taps sent by OpenBridge's control port, not yet by the temple. [How to film it](docs/REAL_GLASSES.md) |
 
 ## Layout
 

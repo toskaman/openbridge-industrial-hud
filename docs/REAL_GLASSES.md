@@ -1,5 +1,9 @@
 # Running and filming the demos on real ENGO glasses
 
+*Done on 3 Dec 2026 on an ENGO 3 Photochromic, link held by the OpenBridge Companion on a Blackview BV9300 Pro, taps
+sent by OpenBridge's control port (`demo.py serve --link phone --takeover`, then `demo.py play <demo> --auto-tap`):
+[docs/media/real](media/real/).*
+
 The videos in `docs/media` come from the emulator. To show the same thing on a real pair (ENGO 3, ENGO 3
 Photochromic, ENGO 2), about 20 minutes:
 

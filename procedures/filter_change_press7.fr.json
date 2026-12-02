@@ -1,0 +1,32 @@
+{
+  "schema": "openbridge.hud/1",
+  "type": "procedure",
+  "id": "filter-change-press7",
+  "title": "Changement filtre presse 7",
+  "source": "gmao",
+  "steps": [
+    {
+      "text": "Mettre la presse 7 en sécurité (procédure de consignation)",
+      "check": "Consignation faite"
+    },
+    {
+      "text": "Placer le bac de rétention sous le filtre",
+      "warning": "Huile chaude possible"
+    },
+    {
+      "text": "Dévisser la cloche du filtre hydraulique F2"
+    },
+    {
+      "text": "Remplacer la cartouche (réf. HF-10-25)",
+      "check": "Joint neuf en place"
+    },
+    {
+      "text": "Revisser la cloche au couple",
+      "check": "25 N.m"
+    },
+    {
+      "text": "Déconsigner et contrôler l'absence de fuite",
+      "check": "Aucune goutte après 2 min"
+    }
+  ]
+}

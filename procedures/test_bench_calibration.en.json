@@ -1,0 +1,24 @@
+{
+  "schema": "openbridge.hud/1",
+  "type": "procedure",
+  "id": "test-bench-calibration",
+  "title": "Test bench calibration",
+  "source": "gmao",
+  "steps": [
+    {
+      "text": "Plug the reference probe into input 1",
+      "check": "Green light"
+    },
+    {
+      "text": "Run the 20 °C measurement cycle",
+      "check": "Error < 0.1 °C"
+    },
+    {
+      "text": "Run the 80 °C measurement cycle",
+      "check": "Error < 0.2 °C"
+    },
+    {
+      "text": "Save the certificate in the CMMS"
+    }
+  ]
+}

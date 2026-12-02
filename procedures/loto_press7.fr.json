@@ -1,0 +1,33 @@
+{
+  "schema": "openbridge.hud/1",
+  "type": "procedure",
+  "id": "loto-press-7",
+  "title": "Consignation presse 7",
+  "source": "gmao",
+  "steps": [
+    {
+      "text": "Prévenir le chef d'équipe et l'opérateur de la presse 7",
+      "check": "Accord donné"
+    },
+    {
+      "text": "Arrêter la presse au pupitre",
+      "check": "Voyant MARCHE éteint"
+    },
+    {
+      "text": "Ouvrir le sectionneur général Q1",
+      "check": "Poignée sur 0"
+    },
+    {
+      "text": "Poser votre cadenas et l'étiquette sur Q1",
+      "warning": "Un cadenas par intervenant"
+    },
+    {
+      "text": "Purger l'accumulateur hydraulique",
+      "check": "Manomètre à 0 bar"
+    },
+    {
+      "text": "Vérifier l'absence de tension",
+      "check": "VAT : 0 V sur 3 phases"
+    }
+  ]
+}

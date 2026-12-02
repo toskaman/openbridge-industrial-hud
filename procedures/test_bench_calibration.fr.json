@@ -1,0 +1,24 @@
+{
+  "schema": "openbridge.hud/1",
+  "type": "procedure",
+  "id": "test-bench-calibration",
+  "title": "Étalonnage banc de test",
+  "source": "gmao",
+  "steps": [
+    {
+      "text": "Brancher la sonde étalon sur l'entrée 1",
+      "check": "Voyant vert"
+    },
+    {
+      "text": "Lancer le cycle de mesure à 20 °C",
+      "check": "Écart < 0,1 °C"
+    },
+    {
+      "text": "Lancer le cycle de mesure à 80 °C",
+      "check": "Écart < 0,2 °C"
+    },
+    {
+      "text": "Enregistrer le certificat dans la GMAO"
+    }
+  ]
+}

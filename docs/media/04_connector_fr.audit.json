@@ -1,0 +1,46 @@
+{
+ "note": "SIMULATED run (emulator + simulated clock)",
+ "log": [
+  {
+   "via": "double tap",
+   "source": "gmao",
+   "schema": "openbridge.hud/1",
+   "event": "info_seen",
+   "id": "wo-4521",
+   "at": 1765011608.0,
+   "by": "technicien"
+  },
+  {
+   "severity": "warning",
+   "title": "Cuve 3 : niveau bas",
+   "value": 18.0,
+   "source": "node-red",
+   "schema": "openbridge.hud/1",
+   "event": "raised",
+   "id": "tank-3/level",
+   "at": 1765011612.0,
+   "by": "technicien"
+  },
+  {
+   "severity": "warning",
+   "title": "Cuve 3 : niveau bas",
+   "via": "double tap",
+   "source": "node-red",
+   "reaction_s": 5.0,
+   "schema": "openbridge.hud/1",
+   "event": "acked",
+   "id": "tank-3/level",
+   "at": 1765011617.0,
+   "by": "technicien"
+  },
+  {
+   "via": "double tap",
+   "source": "python",
+   "schema": "openbridge.hud/1",
+   "event": "info_seen",
+   "id": "shift",
+   "at": 1765011627.0,
+   "by": "technicien"
+  }
+ ]
+}

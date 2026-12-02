@@ -1,0 +1,65 @@
+{
+ "note": "SIMULATED run (emulator + simulated clock)",
+ "log": [
+  {
+   "zone": "caution",
+   "distance_m": 7.98,
+   "source": "rtls-uwb",
+   "schema": "openbridge.hud/1",
+   "event": "zone",
+   "id": "forklift-12",
+   "at": 1765011608.267,
+   "by": "technicien"
+  },
+  {
+   "zone": "danger",
+   "distance_m": 2.83,
+   "source": "rtls-uwb",
+   "schema": "openbridge.hud/1",
+   "event": "zone",
+   "id": "forklift-12",
+   "at": 1765011611.467,
+   "by": "technicien"
+  },
+  {
+   "zone": "caution",
+   "distance_m": 3.27,
+   "source": "rtls-uwb",
+   "schema": "openbridge.hud/1",
+   "event": "zone",
+   "id": "forklift-12",
+   "at": 1765011613.867,
+   "by": "technicien"
+  },
+  {
+   "zone": "clear",
+   "distance_m": 8.1,
+   "source": "rtls-uwb",
+   "schema": "openbridge.hud/1",
+   "event": "zone",
+   "id": "forklift-12",
+   "at": 1765011616.8,
+   "by": "technicien"
+  },
+  {
+   "zone": "caution",
+   "distance_m": 7.9,
+   "source": "rtls-uwb",
+   "schema": "openbridge.hud/1",
+   "event": "zone",
+   "id": "forklift-7",
+   "at": 1765011621.067,
+   "by": "technicien"
+  },
+  {
+   "zone": "clear",
+   "distance_m": 8.4,
+   "source": "rtls-uwb",
+   "schema": "openbridge.hud/1",
+   "event": "zone",
+   "id": "forklift-7",
+   "at": 1765011630.933,
+   "by": "technicien"
+  }
+ ]
+}

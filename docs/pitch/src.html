@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenBridge × ENGO industrie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a one-page proposal read by a partnerships director, plain and exact
+   IDEA a site safety board: yellow signage field, the glasses' red-green HUD as the only screen colour
+   PICTURE the data path drawn large: site systems -> OpenBridge -> the real ENGO 3 lens render, answer looping back
+   COLOUR white ground, ink #111418, safety yellow #ffc21a field, HUD green #2bd96b and red #ff3b5c as marks; night #0d1013
+   TYPE Archivo 800 titles + Inter text
+   LAYOUT title and ask across the top, diagram full width on the yellow band; phone: title, diagram stacked, sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1013);--ink:light-dark(#111418,#eef1f4);--sub:light-dark(#4a525c,#a8b0ba);--rule:light-dark(#e3e6ea,#262b31);--card:light-dark(#f6f7f8,#151a1f);--yel:light-dark(#ffc21a,#e0a800);--yelink:#14110a;--grn:light-dark(#0f9d4a,#2bd96b);--red:light-dark(#d81f45,#ff5a76);--lens:#0b0f1d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;text-wrap:balance;max-width:18ch}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:800;margin-bottom:14px;text-wrap:balance}
+h3{font-size:19px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 56px;align-items:end}
+.ask{font-size:19px;line-height:1.5;color:var(--ink)}
+.ask b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--yel) 70%,transparent) 62%)}
+.meta{color:var(--sub);font-size:15px;margin-top:10px}
+.board{background:var(--yel);color:var(--yelink)}
+.flow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,.75fr) minmax(0,1.25fr);gap:28px;align-items:center}
+.src{display:grid;gap:10px}
+.chip{background:#fff;border:2px solid var(--yelink);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.chip span{font-weight:500;color:#5a4a10;white-space:nowrap}
+.hub{background:var(--yelink);color:#fff;border-radius:18px;padding:22px 20px;position:relative}
+.hub h3{font-size:24px;color:#fff}
+.hub ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:#d8dbe0}
+.hub::before,.hub::after{content:"";position:absolute;top:50%;width:28px;height:4px;background:var(--yelink)}
+.hub::before{left:-28px}.hub::after{right:-28px}
+.lens{position:relative}
+.lens img{display:block;width:100%;border-radius:28px;border:6px solid var(--yelink);background:var(--lens)}
+.lens figcaption{font-size:14px;margin-top:8px;font-weight:500}
+.back{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-weight:600;font-size:15px}
+.back::before{content:"";flex:1;height:4px;background:repeating-linear-gradient(90deg,var(--yelink) 0 14px,transparent 14px 22px)}
+.back::after{content:"";width:0;height:0;border:9px solid transparent;border-right:14px solid var(--yelink);order:-1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}
+.pain{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.pain li{border-left:4px solid var(--yel);padding:2px 0 2px 14px}
+.pain b{display:block;font-family:Archivo,Inter,sans-serif;font-size:18px}
+.demos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:8px}
+.demo img{width:100%;display:block;border-radius:18px;background:var(--lens)}
+.demo h3{margin-top:12px}
+.demo p{font-size:15px;color:var(--sub);margin:0 0 6px}
+.demo .path{font-size:13px;color:var(--ink);font-weight:600}
+.note{font-size:14px;color:var(--sub);margin-top:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--sub)}
+td.st{white-space:nowrap;font-weight:600}
+.ok{color:var(--grn)}.sim{color:var(--sub)}.todo{color:var(--red)}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border-radius:16px;padding:20px}
+.card .n{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:15px;color:var(--sub)}
+.card p{font-size:15px;margin:0}
+.why{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.why li{padding-left:22px;position:relative}
+.why li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:3px;background:var(--grn)}
+.foot{border-top:1px solid var(--rule);color:var(--sub);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);text-decoration:none;font-weight:600}
+.links a.main{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lens{grid-column:1/-1}.hub::after{display:none}.demos{grid-template-columns:repeat(2,minmax(0,1fr))}.offer{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.hub::before,.hub::after{display:none}.demos{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Les lunettes ENGO comme écran de site industriel</h1>
+      <p class="meta">OpenBridge × ENGO · proposition de Jordy Cuvelier · décembre 2026</p>
+    </div>
+    <div>
+      <p class="ask">OpenBridge relie les automates, la supervision, la GMAO et la localisation d'un site aux ENGO 3. Le technicien voit l'alarme, l'engin qui approche ou l'étape suivante, et répond d'un double tap. <b>Je propose un pilote industriel avec un client ENGO, et de servir de banc de validation pour vos firmwares.</b></p>
+      <div class="links">
+        <a class="main" href="https://github.com/toskaman/openbridge-industrial-hud/blob/main/docs/media/openbridge_engo_industrial_demo_fr.mp4">Voir le film (3 min)</a>
+        <a href="https://github.com/toskaman/openbridge-industrial-hud">Le code et les démos</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band board" aria-label="Le chemin des données">
+  <div class="wrap flow">
+    <div class="src">
+      <div class="chip">Automate <span>Modbus TCP</span></div>
+      <div class="chip">Supervision, Node-RED <span>MQTT</span></div>
+      <div class="chip">GMAO, bons de travail <span>HTTP</span></div>
+      <div class="chip">Passerelle RTLS / UWB <span>HTTP</span></div>
+    </div>
+    <div class="hub">
+      <h3>OpenBridge</h3>
+      <ul>
+        <li>priorités : danger, alarme, procédure</li>
+        <li>écrans faits pour l'optique ENGO 3</li>
+        <li>chaque réponse tracée et horodatée</li>
+      </ul>
+    </div>
+    <figure class="lens" style="margin:0">
+      <img src="{{IMG:alarm_critical}}" alt="Écran ENGO 3 : alarme critique, surchauffe presse 7, 92,4 °C, seuil 85, tap pour acquitter" width="608" height="512">
+      <figcaption>Ce que voit le porteur (rendu de l'émulateur HUD Studio, 304 × 256 au pixel près)</figcaption>
+    </figure>
+    <div class="back">acquittement, étape faite, rapport : retour vers le système qui a demandé</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Sur un site, l'information n'arrive pas là où sont les mains</h2>
+      <ul class="pain">
+        <li><b>Les mains sont prises</b>Un technicien qui serre un raccord ou pose un cadenas ne sort pas son téléphone pour lire une alarme.</li>
+        <li><b>L'écran est loin</b>Le pupitre, la supervision ou la tablette sont à dix mètres, tournés dans l'autre sens.</li>
+        <li><b>Chaque client devrait coder son appli</b>Le SDK ActiveLook parle aux lunettes. Il manque le maillon qui parle aux machines du site.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ce que fait OpenBridge</h2>
+      <p>N'importe quel système envoie un message JSON de quelques lignes, en HTTP, en MQTT ou en lisant les registres d'un automate. OpenBridge choisit ce que le porteur doit voir, le dessine pour la vraie optique des ENGO 3 (polices de 24, 38 et 64 px, palette rouge/vert, fenêtre visible mesurée), et renvoie la réponse.</p>
+      <p>Pas de SDK à intégrer, pas d'appli à écrire côté client : un pilote se branche sur ce que le site a déjà.</p>
+      <p class="note">C'est une couche d'information. Elle complète les systèmes de sécurité certifiés sans les remplacer : une balise muette affiche « SANS SIGNAL », jamais « tout va bien ».</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Quatre démonstrations</h2>
+    <div class="demos">
+      <article class="demo"><img src="{{IMG:alarm_critical}}" alt="Alarme critique" loading="lazy"><h3>Alarme machine</h3><p>La température passe 85 °C : l'écran prend la main, un tap acquitte, la supervision reçoit l'heure et le temps de réaction.</p><div class="path">Automate Modbus · MQTT</div></article>
+      <article class="demo"><img src="{{IMG:proximity_danger}}" alt="Chariot à 2,1 m, danger" loading="lazy"><h3>Proximité engins</h3><p>Attention sous 8 m, danger sous 3 m, avec le côté et la vitesse. Une balise qui se tait reste affichée.</p><div class="path">Passerelle RTLS · webhook</div></article>
+      <article class="demo"><img src="{{IMG:procedure_step}}" alt="Étape 3 sur 4 d'une consignation" loading="lazy"><h3>Procédure mains libres</h3><p>Une consignation en 6 étapes, validées d'un tap. Le rapport horodaté repart vers la GMAO.</p><div class="path">GMAO · webhook</div></article>
+      <article class="demo"><img src="{{IMG:info}}" alt="Bon de travail affiché en haut de l'écran" loading="lazy"><h3>Un seul connecteur</h3><p>curl, Node-RED, un script Python : un POST ou un message MQTT suffit pour écrire dans les lunettes.</p><div class="path">HTTP · MQTT</div></article>
+    </div>
+    <p class="note">Images et vidéos rendues par l'émulateur HUD Studio à partir du vrai code d'OpenBridge, sur une horloge simulée. Elles sont marquées « simulé » : ce ne sont pas des captures des lunettes.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Ce qui existe aujourd'hui</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Élément</th><th>État</th><th>Preuve</th></tr></thead>
+        <tbody>
+          <tr><td>Lien Bluetooth avec une ENGO 3 Photochromic (PC et téléphone)</td><td class="st ok">Testé sur la vraie paire</td><td>Rapports des 26 et 27 novembre 2026, dépôt OpenBridge</td></tr>
+          <tr><td>Écrans industriels, flux MQTT, webhook, Modbus, trace des réponses</td><td class="st ok">Codé et testé</td><td>Tests unitaires et chaîne complète en local (automate simulé → Modbus → OpenBridge → MQTT)</td></tr>
+          <tr><td>Émulateur HUD Studio, même rendu que les lunettes</td><td class="st ok">En service</td><td>Utilisé pour les 4 vidéos</td></tr>
+          <tr><td>Écrans industriels sur la vraie paire</td><td class="st todo">À filmer</td><td>Mêmes trames et même lien que les écrans déjà testés</td></tr>
+          <tr><td>Essai sur un site réel</td><td class="st sim">À faire</td><td>C'est l'objet du pilote proposé</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band board">
+  <div class="wrap two">
+    <div>
+      <h2>Ce que ça apporte à ENGO</h2>
+      <ul class="why">
+        <li>Des ENGO vendables à l'industrie sans développement chez chaque client : le connecteur parle les protocoles du site.</li>
+        <li>Une démonstration prête pour les salons et les rendez-vous (aéronautique, défense, automobile, logistique), à côté de l'offre de lunettes de sécurité.</li>
+        <li>Des retours firmware liés à un usage concret : avec un tap remonté tout de suite (il arrive aujourd'hui environ 2 s après le geste), un acquittement devient immédiat ; avec les accents, « été » et « °C » s'affichent enfin.</li>
+        <li>Un projet ouvert (AGPL) qui crédite ENGO et ActiveLook partout où il est montré.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ce que je propose</h2>
+      <div class="offer" style="grid-template-columns:minmax(0,1fr)">
+        <div class="card" style="background:#fff;color:#111418"><div class="n">1</div><h3>Un pilote industriel</h3><p>Chez un client ou un prospect d'ENGO : un cas (alarmes, procédure ou proximité), branché sur ses systèmes, sur quelques semaines, avec un compte rendu mesuré.</p></div>
+        <div class="card" style="background:#fff;color:#111418"><div class="n">2</div><h3>Un banc de validation firmware</h3><p>Accès aux versions bêta et un contact R&D. Chaque nouvelle capacité est testée le jour même sur la vraie paire, avec mesures et traces Bluetooth.</p></div>
+        <div class="card" style="background:#fff;color:#111418"><div class="n">3</div><h3>Une place dans l'écosystème développeurs</h3><p>Le connecteur et l'émulateur référencés comme outils ActiveLook, pour les intégrateurs qui n'ont pas encore de paire.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div>Jordy Cuvelier, développeur indépendant · toskaman5962@gmail.com · <a href="https://github.com/toskaman/openbridge">github.com/toskaman/openbridge</a></div>
+    <div>Partenaires matériels d'OpenBridge : <a href="https://www.engoeyewear.com">ENGO</a>, propulsé par <a href="https://www.activelook.net">ActiveLook by Microoled</a></div>
+  </div>
+</footer>
+</body>
+</html>

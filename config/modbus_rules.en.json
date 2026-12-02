@@ -1,0 +1,18 @@
+{
+  "unit": 1,
+  "interval": 0.5,
+  "rules": [
+    {
+      "id": "press-7/oil-temp",
+      "register": 0,
+      "scale": 0.1,
+      "title": "Press 7 overheating",
+      "unit": "°C",
+      "warning": 80,
+      "critical": 85,
+      "clear": 78,
+      "location": "Line B - Station 3",
+      "detail": "Hydraulic oil"
+    }
+  ]
+}

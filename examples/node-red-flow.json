@@ -1,0 +1,97 @@
+[
+ {
+  "id": "tab1",
+  "type": "tab",
+  "label": "OpenBridge HUD (ENGO glasses)"
+ },
+ {
+  "id": "in1",
+  "type": "inject",
+  "z": "tab1",
+  "name": "Tank 3 level (simulated)",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "10",
+  "payload": "$random()*40",
+  "payloadType": "jsonata",
+  "x": 160,
+  "y": 80,
+  "wires": [
+   [
+    "fn1"
+   ]
+  ]
+ },
+ {
+  "id": "fn1",
+  "type": "function",
+  "z": "tab1",
+  "name": "Threshold -> HUD message",
+  "func": "const level = Math.round(msg.payload);\nconst low = level < 20;\nif (context.get('low') === low) return null;\ncontext.set('low', low);\nmsg.topic = 'openbridge/hud/in/node-red';\nmsg.payload = low\n  ? {type: 'alarm', id: 'tank-3/level', severity: 'warning', title: 'Cuve 3 : niveau bas', value: level, unit: '%', limit: 20, location: 'Atelier peinture', source: 'node-red'}\n  : {type: 'clear', id: 'tank-3/level', source: 'node-red'};\nreturn msg;",
+  "outputs": 1,
+  "x": 420,
+  "y": 80,
+  "wires": [
+   [
+    "mq1"
+   ]
+  ]
+ },
+ {
+  "id": "mq1",
+  "type": "mqtt out",
+  "z": "tab1",
+  "name": "to OpenBridge",
+  "topic": "",
+  "qos": "0",
+  "retain": "false",
+  "broker": "br1",
+  "x": 660,
+  "y": 80,
+  "wires": []
+ },
+ {
+  "id": "mq2",
+  "type": "mqtt in",
+  "z": "tab1",
+  "name": "answers from the wearer",
+  "topic": "openbridge/hud/out/#",
+  "qos": "0",
+  "datatype": "json",
+  "broker": "br1",
+  "x": 180,
+  "y": 160,
+  "wires": [
+   [
+    "dbg1"
+   ]
+  ]
+ },
+ {
+  "id": "dbg1",
+  "type": "debug",
+  "z": "tab1",
+  "name": "ack / step / report",
+  "active": true,
+  "tosidebar": true,
+  "complete": "payload",
+  "x": 440,
+  "y": 160,
+  "wires": []
+ },
+ {
+  "id": "br1",
+  "type": "mqtt-broker",
+  "name": "site broker",
+  "broker": "127.0.0.1",
+  "port": "1883",
+  "clientid": "",
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "schema": "openbridge.hud/1",
+  "type": "procedure",
+  "id": "loto-press-7",
+  "title": "Lockout press 7",
+  "source": "gmao",
+  "steps": [
+    {
+      "text": "Tell the team leader and the press 7 operator",
+      "check": "Agreement given"
+    },
+    {
+      "text": "Stop the press at the console",
+      "check": "RUN light off"
+    },
+    {
+      "text": "Open main isolator Q1",
+      "check": "Handle on 0"
+    },
+    {
+      "text": "Fit your padlock and tag on Q1",
+      "warning": "One padlock per person"
+    },
+    {
+      "text": "Bleed the hydraulic accumulator",
+      "check": "Gauge at 0 bar"
+    },
+    {
+      "text": "Verify there is no voltage",
+      "check": "Tester: 0 V on 3 phases"
+    }
+  ]
+}

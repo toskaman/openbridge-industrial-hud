@@ -1,0 +1,91 @@
+{
+ "note": "SIMULATED run (emulator + simulated clock)",
+ "log": [
+  {
+   "severity": "warning",
+   "title": "Press 7 overheating",
+   "value": 80.1,
+   "source": "plc-ligne-b",
+   "schema": "openbridge.hud/1",
+   "event": "raised",
+   "id": "press-7/oil-temp",
+   "at": 1765011609.6,
+   "by": "technicien"
+  },
+  {
+   "previous": "warning",
+   "severity": "critical",
+   "value": 85.3,
+   "source": "plc-ligne-b",
+   "needs_ack": true,
+   "schema": "openbridge.hud/1",
+   "event": "severity",
+   "id": "press-7/oil-temp",
+   "at": 1765011614.4,
+   "by": "technicien"
+  },
+  {
+   "severity": "critical",
+   "title": "Press 7 overheating",
+   "via": "double tap",
+   "source": "plc-ligne-b",
+   "reaction_s": 5.13,
+   "schema": "openbridge.hud/1",
+   "event": "acked",
+   "id": "press-7/oil-temp",
+   "at": 1765011619.533,
+   "by": "technicien"
+  },
+  {
+   "severity": "warning",
+   "title": "Low pressure",
+   "value": 5.8,
+   "source": "scada-air",
+   "schema": "openbridge.hud/1",
+   "event": "raised",
+   "id": "comp-2/pressure",
+   "at": 1765011624.0,
+   "by": "technicien"
+  },
+  {
+   "previous": "critical",
+   "severity": "warning",
+   "value": 84.9,
+   "source": "plc-ligne-b",
+   "needs_ack": false,
+   "schema": "openbridge.hud/1",
+   "event": "severity",
+   "id": "press-7/oil-temp",
+   "at": 1765011625.6,
+   "by": "technicien"
+  },
+  {
+   "severity": "warning",
+   "title": "Low pressure",
+   "via": "double tap",
+   "source": "scada-air",
+   "reaction_s": 4.0,
+   "schema": "openbridge.hud/1",
+   "event": "acked",
+   "id": "comp-2/pressure",
+   "at": 1765011628.0,
+   "by": "technicien"
+  },
+  {
+   "source": "plc-ligne-b",
+   "schema": "openbridge.hud/1",
+   "event": "cleared",
+   "id": "press-7/oil-temp",
+   "at": 1765011631.467,
+   "by": "technicien"
+  },
+  {
+   "source": "scada-air",
+   "schema": "openbridge.hud/1",
+   "event": "cleared",
+   "id": "comp-2/pressure",
+   "at": 1765011634.0,
+   "by": "technicien"
+  }
+ ]
+}

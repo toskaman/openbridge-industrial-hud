@@ -1,0 +1,32 @@
+{
+  "schema": "openbridge.hud/1",
+  "type": "procedure",
+  "id": "filter-change-press7",
+  "title": "Press 7 filter change",
+  "source": "gmao",
+  "steps": [
+    {
+      "text": "Make press 7 safe (lockout procedure)",
+      "check": "Lockout done"
+    },
+    {
+      "text": "Put the drip tray under the filter",
+      "warning": "Oil may be hot"
+    },
+    {
+      "text": "Unscrew hydraulic filter bowl F2"
+    },
+    {
+      "text": "Replace the cartridge (ref. HF-10-25)",
+      "check": "New seal fitted"
+    },
+    {
+      "text": "Tighten the bowl to torque",
+      "check": "25 N.m"
+    },
+    {
+      "text": "Remove lockout and check for leaks",
+      "check": "No drop after 2 min"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+ "note": "SIMULATED run (emulator + simulated clock)",
+ "log": [
+  {
+   "title": "Consignation presse 7",
+   "steps": 6,
+   "source": "gmao",
+   "schema": "openbridge.hud/1",
+   "event": "procedure_started",
+   "id": "loto-press-7",
+   "at": 1765011602.0,
+   "by": "technicien"
+  },
+  {
+   "step": 1,
+   "of": 6,
+   "text": "Prévenir le chef d'équipe et l'opérateur de la presse 7",
+   "via": "double tap",
+   "source": "gmao",
+   "schema": "openbridge.hud/1",
+   "event": "step_done",
+   "id": "loto-press-7",
+   "at": 1765011607.0,
+   "by": "technicien"
+  },
+  {
+   "step": 2,
+   "of": 6,
+   "text": "Arrêter la presse au pupitre",
+   "via": "double tap",
+   "source": "gmao",
+   "schema": "openbridge.hud/1",
+   "event": "step_done",
+   "id": "loto-press-7",
+   "at": 1765011612.533,
+   "by": "technicien"
+  },
+  {
+   "step": 3,
+   "of": 6,
+   "text": "Ouvrir le sectionneur général Q1",
+   "via": "double tap",
+   "source": "gmao",
+   "schema": "openbridge.hud/1",
+   "event": "step_done",
+   "id": "loto-press-7",
+   "at": 1765011616.733,
+   "by": "technicien"
+  },
+  {
+   "step": 4,
+   "of": 6,
+   "text": "Poser votre cadenas et l'étiquette sur Q1",
+   "via": "double tap",
+   "source": "gmao",
+   "schema": "openbridge.hud/1",
+   "event": "step_done",
+   "id": "loto-press-7",
+   "at": 1765011622.733,
+   "by": "technicien"
+  },
+  {
+   "step": 5,
+   "of": 6,
+   "text": "Purger l'accumulateur hydraulique",
+   "via": "double tap",
+   "source": "gmao",
+   "schema": "openbridge.hud/1",
+   "event": "step_done",
+   "id": "loto-press-7",
+   "at": 1765011627.733,
+   "by": "technicien"
+  },
+  {
+   "step": 6,
+   "of": 6,
+   "text": "Vérifier l'absence de tension",
+   "via": "double tap",
+   "source": "gmao",
+   "schema": "openbridge.hud/1",
+   "event": "step_done",
+   "id": "loto-press-7",
+   "at": 1765011632.2,
+   "by": "technicien"
+  },
+  {
+   "report": {
+    "id": "loto-press-7",
+    "title": "Consignation presse 7",
+    "source": "gmao",
+    "started_at": 1765011602.0,
+    "finished_at": 1765011632.2,
+    "steps": [
+     {
+      "n": 1,
+      "text": "Prévenir le chef d'équipe et l'opérateur de la presse 7",
+      "done_at": 1765011607.0,
+      "took_s": 5.0
+     },
+     {
+      "n": 2,
+      "text": "Arrêter la presse au pupitre",
+      "done_at": 1765011612.5333333,
+      "took_s": 5.5
+     },
+     {
+      "n": 3,
+      "text": "Ouvrir le sectionneur général Q1",
+      "done_at": 1765011616.7333333,
+      "took_s": 4.2
+     },
+     {
+      "n": 4,
+      "text": "Poser votre cadenas et l'étiquette sur Q1",
+      "done_at": 1765011622.7333333,
+      "took_s": 6.0
+     },
+     {
+      "n": 5,
+      "text": "Purger l'accumulateur hydraulique",
+      "done_at": 1765011627.7333333,
+      "took_s": 5.0
+     },
+     {
+      "n": 6,
+      "text": "Vérifier l'absence de tension",
+      "done_at": 1765011632.2,
+      "took_s": 4.5
+     }
+    ],
+    "total_s": 30.2
+   },
+   "source": "gmao",
+   "schema": "openbridge.hud/1",
+   "event": "procedure_finished",
+   "id": "loto-press-7",
+   "at": 1765011632.2,
+   "by": "technicien"
+  }
+ ]
+}

@@ -5,7 +5,7 @@ Alarmes machine, proximité des engins et procédures mains libres sur les lunet
 (<a href="https://www.activelook.net">ActiveLook by Microoled</a>), pilotées par <a href="https://github.com/toskaman/openbridge">OpenBridge</a>.</p>
 
 <p align="center">
-  <a href="docs/media/openbridge_engo_industrial_demo_fr.mp4"><b>Voir le film de 3 minutes</b></a> ·
+  <a href="https://github.com/toskaman/openbridge-industrial-hud/releases/download/media-2026-12-03/openbridge_engo_industrial_demo_fr.mp4"><b>Voir le film de 3 minutes</b></a> ·
   <a href="https://toskaman.github.io/openbridge-industrial-hud/pitch/"><b>La page de présentation</b></a> ·
   <a href="#lancer-la-démo-en-5-minutes"><b>Lancer la démo</b></a> ·
   <a href="docs/SCHEMA.md"><b>Format des messages</b></a> ·
@@ -35,7 +35,7 @@ rapport complet) repart, horodatée, vers le système qui a demandé.
 Toutes les vidéos et images ci-dessous montrent une **vraie ENGO 3 Photochromic, filmée au téléphone à travers le
 verre** (3 déc. 2026). Le PC n'a pas de Bluetooth : c'est le Companion OpenBridge sur le téléphone qui tient le lien.
 **Les double taps ont été envoyés par le PC** (le porteur tenait la caméra). Les prises brutes coupées, sans les
-explications : [docs/media/real](docs/media/real/).
+explications : [docs/media/real](docs/media/real/). Les deux films complets (FR et EN, environ 54 Mo chacun) sont joints à la [publication média](https://github.com/toskaman/openbridge-industrial-hud/releases/tag/media-2026-12-03), pour garder le dépôt léger.
 
 ## Les quatre démos
 

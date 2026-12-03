@@ -5,7 +5,7 @@ Machine alarms, vehicle proximity and hands-free procedures on <a href="https://
 (<a href="https://www.activelook.net">ActiveLook by Microoled</a>), driven by <a href="https://github.com/toskaman/openbridge">OpenBridge</a>.</p>
 
 <p align="center">
-  <a href="docs/media/openbridge_engo_industrial_demo_en.mp4"><b>Watch the 3-minute film</b></a> ·
+  <a href="https://github.com/toskaman/openbridge-industrial-hud/releases/download/media-2026-12-03/openbridge_engo_industrial_demo_en.mp4"><b>Watch the 3-minute film</b></a> ·
   <a href="https://toskaman.github.io/openbridge-industrial-hud/pitch/"><b>One-page overview</b></a> ·
   <a href="#run-it-in-5-minutes"><b>Run it</b></a> ·
   <a href="docs/SCHEMA.md"><b>Message format</b></a> ·
@@ -34,7 +34,7 @@ that asked, time-stamped.
 
 Every video and image below shows a **real ENGO 3 Photochromic, filmed with a phone through the lens** (3 Dec 2026).
 The PC has no Bluetooth: the OpenBridge Companion on the phone holds the link. **The double taps were sent by the PC**
-(the wearer was holding the camera). The glasses were set to French during filming, so the on-screen text is French in both language versions. Raw cut takes, without the explanations: [docs/media/real](docs/media/real/).
+(the wearer was holding the camera). The glasses were set to French during filming, so the on-screen text is French in both language versions. Raw cut takes, without the explanations: [docs/media/real](docs/media/real/). The two complete films (FR and EN, about 54 MB each) are attached to the [media release](https://github.com/toskaman/openbridge-industrial-hud/releases/tag/media-2026-12-03), to keep the repository light.
 
 ## The four demos
 

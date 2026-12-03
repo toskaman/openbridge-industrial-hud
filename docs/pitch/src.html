@@ -41,7 +41,7 @@ a{color:inherit;text-underline-offset:3px}
 .hub::before,.hub::after{content:"";position:absolute;top:50%;width:28px;height:4px;background:var(--yelink)}
 .hub::before{left:-28px}.hub::after{right:-28px}
 .lens{position:relative}
-.lens img{display:block;width:100%;border-radius:28px;border:6px solid var(--yelink);background:var(--lens)}
+.lens img{display:block;width:100%;max-width:560px;margin-inline:auto;border-radius:28px;border:6px solid var(--yelink);background:var(--lens)}
 .lens figcaption{font-size:14px;margin-top:8px;font-weight:500}
 .back{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-weight:600;font-size:15px}
 .back::before{content:"";flex:1;height:4px;background:repeating-linear-gradient(90deg,var(--yelink) 0 14px,transparent 14px 22px)}
@@ -89,8 +89,7 @@ td.st{white-space:nowrap;font-weight:600}
     <div>
       <p class="ask">OpenBridge relie les automates, la supervision, la GMAO et la localisation d'un site aux ENGO 3. Le technicien voit l'alarme, l'engin qui approche ou l'étape suivante, et répond d'un double tap. <b>Je propose un pilote industriel avec un client ENGO, et de servir de banc de validation pour vos firmwares.</b></p>
       <div class="links">
-        <a class="main" href="https://github.com/toskaman/openbridge-industrial-hud/blob/main/docs/media/openbridge_engo_industrial_demo_fr.mp4">Voir le film (3 min)</a>
-        <a href="https://github.com/toskaman/openbridge-industrial-hud/blob/main/docs/media/real/00_film_4_demos_engo3_reel.mp4">Sur de vraies ENGO 3</a>
+        <a class="main" href="https://github.com/toskaman/openbridge-industrial-hud/blob/main/docs/media/openbridge_engo_industrial_demo_fr.mp4">Voir le film sur de vraies ENGO 3 (3 min)</a>
         <a href="https://github.com/toskaman/openbridge-industrial-hud">Le code et les démos</a>
       </div>
     </div>
@@ -114,8 +113,8 @@ td.st{white-space:nowrap;font-weight:600}
       </ul>
     </div>
     <figure class="lens" style="margin:0">
-      <img src="{{IMG:alarm_critical}}" alt="Écran ENGO 3 : alarme critique, surchauffe presse 7, 92,4 °C, seuil 85, tap pour acquitter" width="608" height="512">
-      <figcaption>Ce que voit le porteur (rendu de l'émulateur HUD Studio, 304 × 256 au pixel près)</figcaption>
+      <img src="{{IMG:alarm_critical}}" alt="Vraie ENGO 3 filmée à travers le verre : alarme critique, surchauffe presse 7, 86,2 °C, seuil 85, tap pour acquitter" width="560" height="560">
+      <figcaption>Ce que voit le porteur : une vraie ENGO 3 Photochromic, filmée à travers le verre le 3 décembre</figcaption>
     </figure>
     <div class="back">acquittement, étape faite, rapport : retour vers le système qui a demandé</div>
   </div>
@@ -144,12 +143,12 @@ td.st{white-space:nowrap;font-weight:600}
   <div class="wrap">
     <h2>Quatre démonstrations</h2>
     <div class="demos">
-      <article class="demo"><img src="{{IMG:alarm_critical}}" alt="Alarme critique" loading="lazy"><h3>Alarme machine</h3><p>La température passe 85 °C : l'écran prend la main, un tap acquitte, la supervision reçoit l'heure et le temps de réaction.</p><div class="path">Automate Modbus · MQTT</div></article>
-      <article class="demo"><img src="{{IMG:proximity_danger}}" alt="Chariot à 2,1 m, danger" loading="lazy"><h3>Proximité engins</h3><p>Attention sous 8 m, danger sous 3 m, avec le côté et la vitesse. Une balise qui se tait reste affichée.</p><div class="path">Passerelle RTLS · webhook</div></article>
-      <article class="demo"><img src="{{IMG:procedure_step}}" alt="Étape 3 sur 4 d'une consignation" loading="lazy"><h3>Procédure mains libres</h3><p>Une consignation en 6 étapes, validées d'un tap. Le rapport horodaté repart vers la GMAO.</p><div class="path">GMAO · webhook</div></article>
-      <article class="demo"><img src="{{IMG:info}}" alt="Bon de travail affiché en haut de l'écran" loading="lazy"><h3>Un seul connecteur</h3><p>curl, Node-RED, un script Python : un POST ou un message MQTT suffit pour écrire dans les lunettes.</p><div class="path">HTTP · MQTT</div></article>
+      <article class="demo"><img src="{{IMG:alarm_critical}}" alt="Vraie ENGO 3 : alarme critique" loading="lazy"><h3>Alarme machine</h3><p>La température passe 85 °C : l'écran prend la main, un tap acquitte, la supervision reçoit l'heure et le temps de réaction.</p><div class="path">Automate Modbus · MQTT</div></article>
+      <article class="demo"><img src="{{IMG:proximity_danger}}" alt="Vraie ENGO 3 : chariot à 2,3 m, danger" loading="lazy"><h3>Proximité engins</h3><p>Attention sous 8 m, danger sous 3 m, avec le côté et la vitesse. Une balise qui se tait reste affichée.</p><div class="path">Passerelle RTLS · webhook</div></article>
+      <article class="demo"><img src="{{IMG:procedure_step}}" alt="Vraie ENGO 3 : étape 4 sur 6 d'une consignation" loading="lazy"><h3>Procédure mains libres</h3><p>Une consignation en 6 étapes, validées d'un tap. Le rapport horodaté repart vers la GMAO.</p><div class="path">GMAO · webhook</div></article>
+      <article class="demo"><img src="{{IMG:info}}" alt="Vraie ENGO 3 : bon de travail en haut de l'écran" loading="lazy"><h3>Un seul connecteur</h3><p>curl, Node-RED, un script Python : un POST ou un message MQTT suffit pour écrire dans les lunettes.</p><div class="path">HTTP · MQTT</div></article>
     </div>
-    <p class="note">Images et vidéos rendues par l'émulateur HUD Studio à partir du vrai code d'OpenBridge, sur une horloge simulée. Elles sont marquées « simulé ». Les mêmes démos ont ensuite été filmées sur une vraie ENGO 3 le 3 décembre.</p>
+    <p class="note">Images filmées à travers le verre d'une vraie ENGO 3 Photochromic, le 3 décembre. Les double taps ont été envoyés par le PC pendant le tournage.</p>
   </div>
 </section>
 
@@ -162,8 +161,8 @@ td.st{white-space:nowrap;font-weight:600}
         <tbody>
           <tr><td>Lien Bluetooth avec une ENGO 3 Photochromic (PC et téléphone)</td><td class="st ok">Testé sur la vraie paire</td><td>Rapports des 26 et 27 novembre 2026, dépôt OpenBridge</td></tr>
           <tr><td>Écrans industriels, flux MQTT, webhook, Modbus, trace des réponses</td><td class="st ok">Codé et testé</td><td>Tests unitaires et chaîne complète en local (automate simulé → Modbus → OpenBridge → MQTT)</td></tr>
-          <tr><td>Émulateur HUD Studio, même rendu que les lunettes</td><td class="st ok">En service</td><td>Utilisé pour les 4 vidéos</td></tr>
-          <tr><td>Écrans industriels sur la vraie paire</td><td class="st ok">Filmé le 3 déc.</td><td>Les 4 démos sur une ENGO 3 Photochromic, filmées à travers le verre (<a href="https://github.com/toskaman/openbridge-industrial-hud/blob/main/docs/media/real/00_film_4_demos_engo3_reel.mp4">vidéo</a>). Taps envoyés par OpenBridge, pas encore par la branche</td></tr>
+          <tr><td>Émulateur HUD Studio, même rendu que les lunettes</td><td class="st ok">En service</td><td>Pour concevoir et tester les écrans sans paire</td></tr>
+          <tr><td>Écrans industriels sur la vraie paire</td><td class="st ok">Filmé le 3 déc.</td><td>Les 4 démos sur une ENGO 3 Photochromic, filmées à travers le verre (<a href="https://github.com/toskaman/openbridge-industrial-hud/blob/main/docs/media/openbridge_engo_industrial_demo_fr.mp4">film</a>, <a href="https://github.com/toskaman/openbridge-industrial-hud/tree/main/docs/media/real">prises brutes</a>). Taps envoyés par le PC, pas encore par la branche</td></tr>
           <tr><td>Essai sur un site réel</td><td class="st sim">À faire</td><td>C'est l'objet du pilote proposé</td></tr>
         </tbody>
       </table>

@@ -4,8 +4,9 @@
 sent by OpenBridge's control port (`demo.py serve --link phone --takeover`, then `demo.py play <demo> --auto-tap`):
 [docs/media/real](media/real/).*
 
-The videos in `docs/media` come from the emulator. To show the same thing on a real pair (ENGO 3, ENGO 3
-Photochromic, ENGO 2), about 20 minutes:
+The videos in `docs/media` show that footage, with the explanations composed beside it
+(`tools/render_videos.py --real`). To run or film the demos again on a real pair (ENGO 3, ENGO 3 Photochromic,
+ENGO 2), about 20 minutes:
 
 ## 1. Prepare (once)
 

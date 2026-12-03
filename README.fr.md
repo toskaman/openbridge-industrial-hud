@@ -30,18 +30,12 @@ rapport complet) repart, horodatée, vers le système qui a demandé.
           acquittements, étapes, rapports ┘──> MQTT openbridge/hud/out/#  ·  GET /hud/events  ·  URL de rappel
 ```
 
-## Filmé sur une vraie ENGO 3
+## Filmé sur de vraies lunettes
 
-<p align="center"><img src="docs/media/real/alarme_engo3_reel.gif" width="360" alt="Alarme machine sur une vraie ENGO 3 Photochromic, filmée à travers le verre"></p>
-
-Les quatre démos tournent sur une vraie **ENGO 3 Photochromic** (3 déc. 2026), filmées au téléphone à travers le verre.
-Le PC n'a pas de Bluetooth : c'est le Companion OpenBridge sur le téléphone qui tient le lien. **Les double taps ont été
-envoyés par le port de contrôle d'OpenBridge** (le porteur tenait la caméra) : ces vidéos prouvent l'affichage, pas le
-geste sur la branche.
-[Film complet, 1 min 55](docs/media/real/00_film_4_demos_engo3_reel.mp4) ·
-[alarme](docs/media/real/01_alarme_engo3_reel.mp4) · [chariot](docs/media/real/02_chariot_engo3_reel.mp4) ·
-[procédure](docs/media/real/03_procedure_engo3_reel.mp4) · [connecteur](docs/media/real/04_connecteur_engo3_reel.mp4)
-(recadrées sur l'affichage, remises à l'endroit, temps morts coupés, sans le son).
+Toutes les vidéos et images ci-dessous montrent une **vraie ENGO 3 Photochromic, filmée au téléphone à travers le
+verre** (3 déc. 2026). Le PC n'a pas de Bluetooth : c'est le Companion OpenBridge sur le téléphone qui tient le lien.
+**Les double taps ont été envoyés par le PC** (le porteur tenait la caméra). Les prises brutes coupées, sans les
+explications : [docs/media/real](docs/media/real/).
 
 ## Les quatre démos
 
@@ -52,10 +46,10 @@ geste sur la branche.
 | <img src="docs/media/03_procedure_fr.gif" width="300" alt="Consignation mains libres"> | **3. Procédure mains libres** | La GMAO envoie une consignation en 6 étapes. Une étape à la fois, avec son point de contrôle, validée d'un double tap. Le rapport complet (qui, quoi, quand, combien de temps) repart vers la GMAO. | GMAO → webhook HTTP → rapport |
 | <img src="docs/media/04_connector_fr.gif" width="300" alt="N'importe quel système écrit dans les lunettes"> | **4. Un seul connecteur** | curl, Node-RED et un script Python écrivent dans les lunettes. Pas de SDK à intégrer ni d'appli à écrire : un POST ou un message MQTT suffit. | HTTP · MQTT |
 
-Les vidéos à la racine de [`docs/media/`](docs/media) sont produites par `tools/render_videos.py` : le vrai code d'OpenBridge
-(hub, écrans, lecteur Modbus, trames ActiveLook) tourne sur une horloge simulée, et l'image est dessinée par HUD Studio,
-l'émulateur ENGO 3 au pixel près (304 × 256) d'OpenBridge. **Elles sont marquées SIMULÉ : ce ne sont pas des
-captures des lunettes physiques.** Chaque rendu écrit aussi sa trace d'audit (`*.audit.json`).
+Chaque vidéo montre les vraies lunettes à droite et, à gauche, les explications du scénario et le flux du site (courbe
+de température de l'automate, plan des chariots, rapport de procédure en direct, dernier message envoyé), assemblés
+par `tools/render_videos.py --real`. La partie gauche est rejouée à partir de la même chronologie, sur une horloge
+simulée, et écrite dans une trace d'audit (`*.audit.json`).
 
 ## Lancer la démo en 5 minutes
 
@@ -126,7 +120,7 @@ Exemples : [curl](examples/curl.sh) · [PowerShell](examples/powershell.ps1) · 
 |---|---|
 | Écrans industriels, entrées, trace acquittement / étape / rapport | Dans OpenBridge (`src/glasses/industrial.py`, `industrial_feed.py`), avec tests unitaires |
 | Chaîne complète automate → Modbus → OpenBridge, MQTT aller-retour, webhook | Testée en local (les `tests/` de ce dépôt) |
-| Rendu | Émulateur HUD Studio : SIMULÉ |
+| Vidéos de démo | Images réelles d'une ENGO 3 (3 déc. 2026), explications assemblées à côté |
 | Sur de vraies ENGO 3 | **Affichage filmé sur une vraie ENGO 3 Photochromic le 3 déc. 2026** via le lien téléphone ([vidéos](docs/media/real/)). Taps envoyés par le port de contrôle d'OpenBridge, pas encore par la branche. [Comment les filmer](docs/REAL_GLASSES.md) |
 
 AGPL-3.0, comme OpenBridge. ENGO et ActiveLook sont des marques de leurs propriétaires ; elles sont citées ici comme

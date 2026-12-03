@@ -48,8 +48,8 @@ ou Win + Alt + R) pour un montage côte à côte.
 
 - Range les vidéos dans `Z:\Hackatons\OpenBridge\OpenBridge\docs\evidence\` (par exemple
   `engo3-industrial-alarm-04dec.mp4`), avec la date et le modèle (ENGO 3 Photochromic).
-- Dis-moi quand c'est fait : je mettrai à jour le README et le dossier ENGO (« testé sur la vraie paire le … ») et
-  j'ajouterai les vidéos. Tant que ce n'est pas fait, tout reste marqué SIMULÉ.
+- Fait le 3 déc. 2026 : les prises coupées sont dans [`docs/media/real`](media/real/), et les vidéos expliquées de
+  `docs/media` sont assemblées à partir d'elles avec `python tools/render_videos.py --real <dossier des prises>`.
 
 ## Si ça ne marche pas
 

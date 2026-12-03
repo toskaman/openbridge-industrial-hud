@@ -1,27 +1,27 @@
 {
- "note": "SIMULATED run (emulator + simulated clock)",
+ "note": "site feed replayed on a simulated clock; glasses footage filmed on a real ENGO 3 on 3 Dec 2026",
  "log": [
   {
    "severity": "warning",
    "title": "Surchauffe presse 7",
-   "value": 80.1,
+   "value": 80.0,
    "source": "plc-ligne-b",
    "schema": "openbridge.hud/1",
    "event": "raised",
    "id": "press-7/oil-temp",
-   "at": 1765011609.6,
+   "at": 1765011609.5,
    "by": "technicien"
   },
   {
    "previous": "warning",
    "severity": "critical",
-   "value": 85.3,
+   "value": 85.4,
    "source": "plc-ligne-b",
    "needs_ack": true,
    "schema": "openbridge.hud/1",
    "event": "severity",
    "id": "press-7/oil-temp",
-   "at": 1765011614.4,
+   "at": 1765011614.5,
    "by": "technicien"
   },
   {
@@ -29,11 +29,11 @@
    "title": "Surchauffe presse 7",
    "via": "double tap",
    "source": "plc-ligne-b",
-   "reaction_s": 5.13,
+   "reaction_s": 5.0,
    "schema": "openbridge.hud/1",
    "event": "acked",
    "id": "press-7/oil-temp",
-   "at": 1765011619.533,
+   "at": 1765011619.5,
    "by": "technicien"
   },
   {
@@ -50,13 +50,13 @@
   {
    "previous": "critical",
    "severity": "warning",
-   "value": 84.9,
+   "value": 84.4,
    "source": "plc-ligne-b",
    "needs_ack": false,
    "schema": "openbridge.hud/1",
    "event": "severity",
    "id": "press-7/oil-temp",
-   "at": 1765011625.6,
+   "at": 1765011626.0,
    "by": "technicien"
   },
   {
@@ -76,7 +76,7 @@
    "schema": "openbridge.hud/1",
    "event": "cleared",
    "id": "press-7/oil-temp",
-   "at": 1765011631.467,
+   "at": 1765011631.0,
    "by": "technicien"
   },
   {

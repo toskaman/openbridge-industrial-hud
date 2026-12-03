@@ -1,5 +1,8 @@
 """Render the demo videos: the four scenarios played through the real OpenBridge code on a simulated clock.
 
+With --real DIR (alarm.mp4, proximity.mp4, procedure.mp4, connector.mp4: takes filmed through the lens of a real
+ENGO 3, cropped upright, starting 0.5 s before the scenario's t=0), the right pane shows that footage instead of the
+emulator, and the videos say so. Without it:
 What is real: the OpenBridge glasses hub and its industrial screens, the ActiveLook frames they produce, the HUD Studio
 renderer (pixel-exact 304 x 256 ENGO 3 emulator), the Modbus TCP poller reading the PLC simulator over a socket.
 What is simulated: the clock (so the videos are reproducible), the site systems (PLC, RTLS, CMMS), the wearer's taps.
@@ -87,6 +90,8 @@ T = {
            'steps': 'Procédure : rapport en direct', 'payload': 'Dernier message envoyé', 'demo': 'Démo',
            'intro1': 'Light AR pour l\'industrie', 'intro2': 'Quatre démonstrations OpenBridge sur lunettes ENGO 3',
            'intro3': 'Alarmes machine · Proximité engins · Procédures mains libres · Un connecteur pour tout le site',
+           'real': 'Vraies ENGO 3 Photochromic filmées à travers le verre, 3 déc. 2026 · taps envoyés par le PC',
+           'tap_pc': 'TAP ENVOYÉ PAR LE PC', 'intro_real': 'Filmé sur de vraies lunettes ENGO 3 Photochromic',
            'you': 'vous', 'warn': 'alerte', 'crit': 'critique', 'outro1': 'Le code, les simulateurs et ces vidéos sont ouverts',
            'outro2': 'github.com/toskaman/openbridge-industrial-hud'},
     'en': {'sim': 'SIMULATED · HUD Studio render (ENGO 3 emulator, pixel-exact 304×256), not footage of the glasses',
@@ -95,6 +100,8 @@ T = {
            'steps': 'Procedure: live report', 'payload': 'Last message sent', 'demo': 'Demo',
            'intro1': 'Light AR for industry', 'intro2': 'Four OpenBridge demos on ENGO 3 glasses',
            'intro3': 'Machine alarms · Vehicle proximity · Hands-free procedures · One connector for the whole site',
+           'real': 'Real ENGO 3 Photochromic filmed through the lens, 3 Dec 2026 · taps sent by the PC',
+           'tap_pc': 'TAP SENT BY THE PC', 'intro_real': 'Filmed on real ENGO 3 Photochromic glasses',
            'you': 'you', 'warn': 'warning', 'crit': 'critical', 'outro1': 'The code, the simulators and these videos are open',
            'outro2': 'github.com/toskaman/openbridge-industrial-hud'},
 }
@@ -141,7 +148,7 @@ class VClock:
         return self.t
 
 
-def compose_frame(scn, lang, idx, total, t, lens, caption, log, visual, tap_age):
+def compose_frame(scn, lang, idx, total, t, lens, caption, log, visual, tap_age, real=False):
     tr = T[lang]
     im = Image.new('RGB', (W, H), BG)
     d = ImageDraw.Draw(im)
@@ -176,6 +183,8 @@ def compose_frame(scn, lang, idx, total, t, lens, caption, log, visual, tap_age)
     # glasses
     gx, gy = 900, 150
     d.text((gx, gy - 6), tr['glasses'].upper(), font=_f('semi', 18), fill=MUTED)
+    if real:                                    # the filmed lens, centred in the same 912 px pane
+        gx += (912 - lens.width) // 2
     frame_box = (gx - 6, gy + 24, gx + lens.width + 6, gy + 30 + lens.height)
     d.rounded_rectangle(frame_box, 26, outline=LINE, width=3)
     im.paste(lens, (gx, gy + 27))
@@ -184,10 +193,11 @@ def compose_frame(scn, lang, idx, total, t, lens, caption, log, visual, tap_age)
         cx, cy = gx + lens.width - 40, gy + 70
         for r in (28 + 60 * a, 18 + 40 * a):
             d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=LIME, width=4)
-        tw = d.textlength(tr['tap'], font=_f('bold', 26))
+        label = tr['tap_pc'] if real else tr['tap']
+        tw = d.textlength(label, font=_f('bold', 26))
         d.rounded_rectangle((cx - tw - 70, cy - 22, cx - 50, cy + 22), 22, fill=LIME)
-        d.text((cx - tw - 60, cy - 16), tr['tap'], font=_f('bold', 26), fill=BG)
-    d.text((gx, gy + 40 + lens.height), tr['sim'], font=_f('reg', 18), fill=MUTED)
+        d.text((cx - tw - 60, cy - 16), label, font=_f('bold', 26), fill=BG)
+    d.text((900, gy + 40 + lens.height), tr['real'] if real else tr['sim'], font=_f('reg', 18), fill=MUTED)
     # footer + progress
     d.text((900, 1010), tr['partners'], font=_f('reg', 18), fill=MUTED)
     d.rectangle((60, 1046, W - 60, 1050), fill=LINE)
@@ -289,7 +299,29 @@ def visual_payload(last, lang):
 
 # ---------------------------------------------------------------- the player
 
-def render_scenario(scn, lang, frames_dir, idx, total, fps=FPS):
+class RealClip:
+    """Frames of a filmed take, read in step with the scenario clock (clip starts 0.5 s before t=0)."""
+    LEAD = 0.5
+
+    def __init__(self, path, fps, size=768):
+        import subprocess as sp
+        self.size, self.fps, self.n = size, fps, 0
+        self.p = sp.Popen(['ffmpeg', '-v', 'error', '-i', str(path), '-vf', 'fps=%d,scale=%d:%d:flags=lanczos' % (fps, size, size),
+                           '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], stdout=sp.PIPE, bufsize=10 ** 8)
+        self.last = Image.new('RGB', (size, size))
+
+    def at(self, t):
+        want = int(round((t + self.LEAD) * self.fps))
+        while self.n <= want:
+            buf = self.p.stdout.read(self.size * self.size * 3)
+            if len(buf) < self.size * self.size * 3:
+                break
+            self.last = Image.frombytes('RGB', (self.size, self.size), buf)
+            self.n += 1
+        return self.last
+
+
+def render_scenario(scn, lang, frames_dir, idx, total, fps=FPS, real=None):
     from src.glasses import hub as G
     from src.glasses import industrial as IND
     from src.glasses import industrial_feed as FEED
@@ -371,9 +403,9 @@ def render_scenario(scn, lang, frames_dir, idx, total, fps=FPS):
                 last_tap = t
         hub.tick()
         frame = hub.redraw(force=True)
-        lens = to_image(frame, 'ENGO 3', 'lens', 3)
+        lens = real.at(t) if real is not None else to_image(frame, 'ENGO 3', 'lens', 3)
         img = compose_frame(scn, lang, idx, total, t, lens, caption, log, visual,
-                            None if last_tap is None else t - last_tap)
+                            None if last_tap is None else t - last_tap, real=real is not None)
         img.save(frames_dir / ('%05d.png' % n), compress_level=1)
         n += 1
         if t >= scn.duration:
@@ -385,6 +417,7 @@ def render_scenario(scn, lang, frames_dir, idx, total, fps=FPS):
 
 
 def title_card(lang, lines, n_frames, frames_dir, start, accent_line=None):
+    # fade-in over the first ~0.3 s whatever the frame rate
     tr = T[lang]
     for k in range(n_frames):
         im = Image.new('RGB', (W, H), BG)
@@ -422,6 +455,7 @@ def main(argv=None):
     ap.add_argument('--only', default=None, help='one scenario id')
     ap.add_argument('--gif', action='store_true', help='also make short GIFs for the README')
     ap.add_argument('--no-full', action='store_true', help='skip the combined film')
+    ap.add_argument('--real', default=None, help='folder with the takes filmed on real glasses (see the docstring)')
     a = ap.parse_args(argv)
     if shutil.which('ffmpeg') is None:
         sys.exit('ffmpeg is needed to encode the videos')
@@ -433,19 +467,27 @@ def main(argv=None):
     full = Path(tempfile.mkdtemp(prefix='hud_full_'))
     fn = 0
     tr = T[a.lang]
+    vfps = 30 if a.real else FPS
     if not a.only and not a.no_full:
-        fn += title_card(a.lang, [('OpenBridge × ENGO', 64, 'bold', TXT), (tr['intro1'], 40, 'semi', ACC),
-                                  (tr['intro2'], 30, 'reg', SUB), (tr['intro3'], 24, 'reg', MUTED)], 4 * FPS, full, fn)
+        lines = [('OpenBridge × ENGO', 64, 'bold', TXT), (tr['intro1'], 40, 'semi', ACC), (tr['intro2'], 30, 'reg', SUB)]
+        if a.real:
+            lines.append((tr['intro_real'], 28, 'semi', LIME))
+        lines.append((tr['intro3'], 24, 'reg', MUTED))
+        fn += title_card(a.lang, lines, 4 * vfps, full, fn)
     for name in names:
         scn = ALL[name]
         idx = list(ALL).index(name) + 1
         tmp = Path(tempfile.mkdtemp(prefix='hud_%s_' % name))
-        n, eng = render_scenario(scn, a.lang, tmp, idx, total)
+        clip = Path(a.real) / ('%s.mp4' % name) if a.real else None
+        fps = 30 if clip else FPS
+        n, eng = render_scenario(scn, a.lang, tmp, idx, total, fps=fps, real=RealClip(clip, fps) if clip else None)
         mp4 = out / ('%02d_%s_%s.mp4' % (idx, name, a.lang))
-        encode(tmp, mp4)
+        encode(tmp, mp4, fps)
         made.append(str(mp4))
         (out / ('%02d_%s_%s.audit.json' % (idx, name, a.lang))).write_text(
-            json.dumps({'note': 'SIMULATED run (emulator + simulated clock)', 'log': eng.log}, ensure_ascii=False, indent=1),
+            json.dumps({'note': ('site feed replayed on a simulated clock; glasses footage filmed on a real ENGO 3 on 3 Dec 2026'
+                                 if a.real else 'SIMULATED run (emulator + simulated clock)'), 'log': eng.log},
+                       ensure_ascii=False, indent=1),
             encoding='utf-8')
         if a.gif:
             gif = out / ('%02d_%s_%s.gif' % (idx, name, a.lang))
@@ -455,7 +497,7 @@ def main(argv=None):
         if not a.only and not a.no_full:
             fn += title_card(a.lang, [('%s %d/%d' % (tr['demo'], idx, total), 30, 'semi', ACC),
                                       (scn.t(a.lang), 52, 'bold', TXT), (scn.t(a.lang, 'subtitle'), 28, 'reg', SUB)],
-                             int(2.5 * FPS), full, fn)
+                             int(2.5 * vfps), full, fn)
             for k in range(n):
                 shutil.move(str(tmp / ('%05d.png' % k)), str(full / ('%05d.png' % fn)))
                 fn += 1
@@ -463,9 +505,9 @@ def main(argv=None):
         print('rendered', name, n, 'frames', flush=True)
     if not a.only and not a.no_full:
         fn += title_card(a.lang, [(tr['outro1'], 40, 'semi', TXT), (tr['outro2'], 32, 'semi', ACC),
-                                  ('github.com/toskaman/openbridge', 28, 'reg', SUB)], 4 * FPS, full, fn)
+                                  ('github.com/toskaman/openbridge', 28, 'reg', SUB)], 4 * vfps, full, fn)
         film = out / ('openbridge_engo_industrial_demo_%s.mp4' % a.lang)
-        encode(full, film)
+        encode(full, film, vfps)
         made.append(str(film))
     shutil.rmtree(full, ignore_errors=True)
     print(json.dumps({'made': made}, indent=1))
